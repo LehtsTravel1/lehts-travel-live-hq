@@ -1,0 +1,17 @@
+name: LEX fact check
+# Read-only. Runs only when started by hand until Thel turns on the schedule.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '30 0,9 * * *'   # 8:30 AM and 5:30 PM Manila
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run fact-check
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

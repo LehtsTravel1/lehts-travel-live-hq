@@ -1,0 +1,12 @@
+{
+  "name": "lehts-travel-live-hq",
+  "private": true,
+  "type": "module",
+  "description": "LEX automation for Leht's Travel: fact checks, posters, publishing (Thel approves every post).",
+  "scripts": {
+    "fact-check": "node scripts/fact-check.mjs"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}
